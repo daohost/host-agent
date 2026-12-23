@@ -19,7 +19,7 @@ export class TwitterService {
   constructor(private readonly configService: ConfigService) {
     this.daos = getFullDaos();
     this.twitterApi = new TwitterApi(
-      this.configService.get('twitterApiKey') ?? '',
+      this.configService.get('sorsaApiKey') ?? '',
     );
   }
 
@@ -53,7 +53,7 @@ export class TwitterService {
         .catch((e) => {
           this.logger.warn(`Failed to get followers for DAO ${username}`);
         });
-      if (!count) continue;
+      if (typeof count !== 'number') continue;
       this.twitterFollowers[dao.symbol][account] = count;
     }
   }
